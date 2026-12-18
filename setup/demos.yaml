@@ -1,14 +1,10 @@
-apiVersion: pkg.internal/v1beta1
+apiVersion: versioneer.at/v1
 kind: Storage
 metadata:
   name: ws-demos
   namespace: workspace
-  annotations:
-    storages.pkg.internal/cloudferro-project-id: ac2f3160e4944b93896b789267d2bf2f
-  labels:
-    storages.pkg.internal/backend: cloudferro
-    storages.pkg.internal/discoverable: "true"
 spec:
+  environmentName: storage-cloudferro-ac2f3160e4944b93896b789267d2bf2f
   crossplane:
     compositionSelector:
       matchLabels:
@@ -18,13 +14,11 @@ spec:
     - bucketName: ws-demos
       discoverable: true
 ---
-apiVersion: pkg.internal/v1beta2
+apiVersion: versioneer.at/v1
 kind: Datalab
 metadata:
   name: ws-demos
   namespace: workspace
-  labels:
-    datalabs.pkg.internal/environment: datalab
 spec:
   users:
     - achtsnits

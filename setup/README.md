@@ -8,11 +8,14 @@ These manifests define the demo accounts, storage, and Datalabs.
 | `examples.yaml` | Storage and Datalabs for Alice, Bob, and Eric. |
 | `demos.yaml` | Cloudferro storage and a virtual cluster for `ws-demos`. |
 
-Alice's `vc0` uses the managed `catalog` database. Its Secret binding copies
-the PostgreSQL connection to `stac-fastapi-pgstac/managed-postgres`. The `demo`
-profile selects that namespace. Both STAC API notebooks use this workspace
-vCluster. Registration also deploys Distribution with its own volume in that
-namespace. Default browser sessions stay stopped until requested.
+All Datalabs use the shared `datalab` EnvironmentConfig. The `ws-demos`
+Storage selects a CloudFerro project through its EnvironmentConfig.
+
+Alice's Datalab declares the `catalog` database in its `pg0` PostgreSQL store.
+The `vc0` binding copies the connection Secret to
+`stac-fastapi-pgstac/managed-postgres`. The `demo` profile selects that
+namespace. Both STAC API notebooks use this workspace vCluster. Registration
+also deploys Distribution with its own volume in that namespace.
 
 Every declared virtual cluster has a built-in `cluster-admin` profile.
 Provider Datalab assigns that role to workspace administrators. The optional
